@@ -1,0 +1,22 @@
+import { redirect } from "next/navigation";
+import { GameClient } from "./game-client";
+import { createNewPlayerSave } from "@/lib/game/defaults";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { createClient } from "@/lib/supabase/server";
+import type { PlayerSave } from "@/lib/game/types";
+
+export default async function GamePage() {
+  if (!isSupabaseConfigured()) redirect("/login");
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect("/login");
+
+  const { data } = await supabase
+    .from("player_saves")
+    .select("save_data")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  const initialSave = (data?.save_data as PlayerSave | null) ?? createNewPlayerSave();
+  return <GameClient email={user.email ?? "Player"} initialSave={initialSave} />;
+}
