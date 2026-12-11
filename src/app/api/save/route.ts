@@ -8,10 +8,11 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function isValidSave(value: unknown): value is PlayerSave {
   if (!isRecord(value) || value.version !== 1) return false;
-  if (!isRecord(value.player) || !isRecord(value.currencies)) return false;
+  const currencies = value.currencies;
+  if (!isRecord(value.player) || !isRecord(currencies)) return false;
   const numeric = (item: unknown): item is number => typeof item === "number" && Number.isFinite(item) && item >= 0;
   const currencyKeys = ["gold", "silver", "skillCoins", "dungeonCoins", "evolutionCores", "awakeningCores", "mythicCrystals"];
-  const validCurrencies = currencyKeys.every((key) => numeric(value.currencies[key]));
+  const validCurrencies = currencyKeys.every((key) => numeric(currencies[key]));
   const player = value.player;
   const playerLevel = player.level;
   const playerXp = player.xp;
