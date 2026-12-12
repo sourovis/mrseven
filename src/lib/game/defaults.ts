@@ -1,7 +1,9 @@
 import type { PlayerSave } from "./types";
+import { createInitialGameState } from "./game-actions";
 
 export function createNewPlayerSave(): PlayerSave {
-  return {
+  // Create with new structured format, then migrate through createInitialGameState
+  const baseSave: PlayerSave = {
     version: 1,
     creatorId: "",
     player: {
@@ -32,14 +34,19 @@ export function createNewPlayerSave(): PlayerSave {
       "cursed-ruins": { level: 1, clears: 0, lastBossClearDay: 0 },
       "frozen-depths": { level: 1, clears: 0, lastBossClearDay: 0 },
     },
-    inventory: { "Health Potion": 2, "Iron Ore": 3, "Healing Herb": 2 },
-    quests: [],
-    territory: {
-      fireLevel: 1,
-      waterLevel: 1,
-      windLevel: 1,
-      earthLevel: 1,
-    },
+    // New structured format
+    inventory: [],
+    equipped: [],
+    storage: [],
+    // Keep backward compatibility for old saves
+    inventorySummary: {},
     updatedAt: new Date().toISOString(),
+    legacyData: {
+      // Store old inventory data for reference
+      originalInventoryFormat: "Record<string, number>",
+    },
   };
+
+  // Initialize game state which will handle the format transition
+  return createInitialGameState(baseSave);
 }

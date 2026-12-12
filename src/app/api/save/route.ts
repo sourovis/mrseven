@@ -38,12 +38,23 @@ function isValidSave(value: unknown): value is PlayerSave {
     && systems.length <= 12
     && new Set(systems).size === systems.length
     && systems.every((system) => typeof system === "string" && POWER_SYSTEMS.includes(system as (typeof POWER_SYSTEMS)[number]));
-  const validCollections = Array.isArray(value.skills)
-    && value.skills.length <= 500
-    && Array.isArray(value.equippedSkillIds)
-    && value.equippedSkillIds.length <= 20
-    && isRecord(value.dungeons)
-    && isRecord(value.inventory);
+  // Check collections - support both old Record format and new Array format
+  const validCollections = (() => {
+    const inventory = value.inventory;
+    if (Array.isArray(inventory)) {
+      // New structured format: OwnedItem[]
+      return inventory.every(
+        (item) => typeof item === "object" && item !== null && !Array.isArray(item)
+      );
+    }
+    // Old format: Record<string, number>
+    return Array.isArray(value.skills)
+      && value.skills.length <= 500
+      && Array.isArray(value.equippedSkillIds)
+      && value.equippedSkillIds.length <= 20
+      && isRecord(value.dungeons)
+      && isRecord(inventory);
+  })();
   return validCurrencies && validPlayer && validSystems && validCollections;
 }
 

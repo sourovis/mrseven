@@ -1,10 +1,11 @@
-
 import { createContext } from "react";
 import type {
     PlayerSave,
     PowerSystem,
     StatKey,
 } from "@/lib/game/types";
+
+import { inventoryMutators } from "@/store/game-actions";
 
 export type SaveStatus =
     | "loading"
@@ -32,9 +33,9 @@ export interface GameContextValue {
     message: string;
     busyAction: boolean;
 
-    update: (
-        mutator: (current: PlayerSave) => PlayerSave
-    ) => void;
+    update:
+        | ((mutator: (current: PlayerSave) => PlayerSave) => void)
+        | undefined;
 
     notify: (message: string) => void;
     addExperience: (amount: number) => void;
@@ -57,6 +58,24 @@ export interface GameContextValue {
     manualSave: () => Promise<void>;
     exportSave: () => void;
     importLegacyFile: (file: File | undefined) => Promise<void>;
+
+    // Inventory and Equipment Mutators
+    addItem: (baseId: string, quantity?: number) => Promise<void>;
+    removeItem: (baseId: string, quantity?: number) => void;
+    toggleFavorite: (baseId: string) => void;
+    toggleLock: (baseId: string) => void;
+    useConsumable: (baseId: string) => void;
+    equipItem: (baseId: string, slot?: string) => Promise<void>;
+    unequipItem: (slot: string) => void;
+    moveToStorage: (baseId: string) => void;
+    retrieveFromStorage: (baseId: string) => void;
+    sellItem: (baseId: string, quantity?: number) => Promise<void>;
+    dismantleItem: (baseId: string) => Promise<void>;
+    upgradeLevel: (baseId: string) => void;
+    enhanceEquipment: (baseId: string) => void;
+    evolveEquipment: (baseId: string) => void;
+    updateWeaponMastery: (baseId: string, expGain: number) => void;
+    setQuantity: (baseId: string, quantity: number) => void;
 }
 
 export const GameContext =

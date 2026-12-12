@@ -52,7 +52,7 @@ export function GameProvider({ children, initialSave }: GameProviderProps) {
 
   const { save } = state;
 
-  const saveService = createSaveService({
+  const saveService = useMemo(() => createSaveService({
     debounceMs: 900,
     onSaved: () => {
       dispatch({ type: "SET_SAVE_STATUS", status: "saved" });
@@ -60,7 +60,7 @@ export function GameProvider({ children, initialSave }: GameProviderProps) {
     onError: () => {
       dispatch({ type: "SET_SAVE_STATUS", status: "error" });
     },
-  });
+  }), []);
 
   const update = useCallback(
     (mutator: (current: PlayerSave) => PlayerSave) => {
