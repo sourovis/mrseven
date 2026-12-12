@@ -10,7 +10,13 @@ export type GamePage =
   | "dungeons"
   | "character"
   | "shop"
-  | "inventory";
+  | "inventory"
+  | "equipment"
+  | "crafting"
+  | "world-exploration"
+  | "territory"
+  | "quests"
+  | "admin";
 
 export const GAME_NAV: {
   id: GamePage;
@@ -25,6 +31,12 @@ export const GAME_NAV: {
   { id: "character", label: "Character", icon: "♙" },
   { id: "shop", label: "Shop", icon: "⌂" },
   { id: "inventory", label: "Inventory", icon: "▣" },
+  { id: "equipment", label: "Equipment", icon: "⚔️" },
+  { id: "crafting", label: "Crafting", icon: "🔧" },
+  { id: "world-exploration", label: "World Exploration", icon: "🌍" },
+  { id: "territory", label: "Territory", icon: "🏰" },
+  { id: "quests", label: "Quests", icon: "⚜️" },
+  { id: "admin", label: "Admin", icon: "🔐" },
 ];
 
 interface SidebarProps {
@@ -46,8 +58,6 @@ export function Sidebar({
   xp,
   xpToNextLevel,
 }: SidebarProps) {
-  const xpPercentage = Math.min(100, (xp / xpToNextLevel) * 100);
-
   return (
     <aside className="sidebar">
       {/* Brand */}

@@ -3,6 +3,7 @@ import type { PlayerSave } from "./types";
 export function createNewPlayerSave(): PlayerSave {
   return {
     version: 1,
+    creatorId: "",
     player: {
       level: 1,
       xp: 0,
@@ -32,6 +33,13 @@ export function createNewPlayerSave(): PlayerSave {
       "frozen-depths": { level: 1, clears: 0, lastBossClearDay: 0 },
     },
     inventory: { "Health Potion": 2, "Iron Ore": 3, "Healing Herb": 2 },
+    quests: [],
+    territory: {
+      fireLevel: 1,
+      waterLevel: 1,
+      windLevel: 1,
+      earthLevel: 1,
+    },
     updatedAt: new Date().toISOString(),
   };
 }

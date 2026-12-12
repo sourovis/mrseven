@@ -39,6 +39,7 @@ export function importLegacyV3Save(input: unknown): PlayerSave | null {
       system: entry.system as (typeof POWER_SYSTEMS)[number],
       rank: definition?.rank ?? (typeof entry.rank === "string" ? entry.rank as OwnedSkill["rank"] : "C"),
       mastery: Math.max(0, Math.min(100, numberOr(entry.mastery, 0))),
+      requiredLevel: definition?.requiredLevel ?? 1,
       source: typeof entry.source === "string" ? entry.source : definition?.source ?? "Imported Ability",
     }];
   });

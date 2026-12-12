@@ -36,6 +36,7 @@ export interface OwnedSkill {
   rank: Rank;
   mastery: number;
   source: string;
+  requiredLevel: number;
 }
 
 export interface DungeonProgress {
@@ -71,6 +72,14 @@ export interface PlayerSave {
   equippedSkillIds: string[];
   dungeons: Record<string, DungeonProgress>;
   inventory: Record<string, number>;
+  quests: { id: string; title: string; description: string; completed?: boolean; reward?: { exp?: number; gold?: number } | null; }[];
+  territory: {
+    fireLevel: number;
+    waterLevel: number;
+    windLevel: number;
+    earthLevel: number;
+  };
+  creatorId: string;
   updatedAt: string;
   legacyData?: Record<string, unknown>;
 }

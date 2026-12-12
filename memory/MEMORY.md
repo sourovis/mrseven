@@ -1,0 +1,2 @@
+- [Admin Owner Security](admin-owner-security.md) — server-side owner authentication and security design
+- [Part 2 Completion Report](part2-completion-report.md) — central game architecture implementation summary
