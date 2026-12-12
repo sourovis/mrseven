@@ -5,6 +5,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 import type { PlayerSave } from "@/lib/game/types";
 
+
 export default async function GamePage() {
   if (!isSupabaseConfigured()) redirect("/login");
   const supabase = await createClient();
