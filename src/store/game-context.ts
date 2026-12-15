@@ -59,23 +59,23 @@ export interface GameContextValue {
     exportSave: () => void;
     importLegacyFile: (file: File | undefined) => Promise<void>;
 
-    // Inventory and Equipment Mutators
-    addItem: (baseId: string, quantity?: number) => Promise<void>;
-    removeItem: (baseId: string, quantity?: number) => void;
-    toggleFavorite: (baseId: string) => void;
-    toggleLock: (baseId: string) => void;
-    useConsumable: (baseId: string) => void;
-    equipItem: (baseId: string, slot?: string) => Promise<void>;
-    unequipItem: (slot: string) => void;
-    moveToStorage: (baseId: string) => void;
-    retrieveFromStorage: (baseId: string) => void;
-    sellItem: (baseId: string, quantity?: number) => Promise<void>;
-    dismantleItem: (baseId: string) => Promise<void>;
-    upgradeLevel: (baseId: string) => void;
-    enhanceEquipment: (baseId: string) => void;
-    evolveEquipment: (baseId: string) => void;
-    updateWeaponMastery: (baseId: string, expGain: number) => void;
-    setQuantity: (baseId: string, quantity: number) => void;
+    // Inventory and Equipment Mutators - synchronous functions returning new PlayerSave
+    addItem: (baseId: string, quantity?: number) => PlayerSave;
+    removeItem: (baseId: string, quantity?: number) => PlayerSave;
+    toggleFavorite: (baseId: string) => PlayerSave;
+    toggleLock: (baseId: string) => PlayerSave;
+    useConsumable: (baseId: string) => PlayerSave;
+    equipItem: (baseId: string, slot?: string) => PlayerSave;
+    unequipItem: (slot: string) => PlayerSave;
+    moveToStorage: (baseId: string) => PlayerSave;
+    retrieveFromStorage: (baseId: string) => PlayerSave;
+    sellItem: (baseId: string, quantity?: number) => PlayerSave;
+    dismantleItem: (baseId: string) => PlayerSave;
+    upgradeLevel: (baseId: string) => PlayerSave;
+    enhanceEquipment: (baseId: string) => PlayerSave;
+    evolveEquipment: (baseId: string) => PlayerSave;
+    updateWeaponMastery: (baseId: string, expGain: number) => PlayerSave;
+    setQuantity: (baseId: string, quantity: number) => PlayerSave;
 }
 
 export const GameContext =

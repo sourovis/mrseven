@@ -1,5 +1,5 @@
 import type { PlayerSave } from "./types";
-import { createInitialGameState } from "./game-actions";
+import { createInitialGameState } from "@/store/initial-state";
 
 export function createNewPlayerSave(): PlayerSave {
   // Create with new structured format, then migrate through createInitialGameState

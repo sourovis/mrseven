@@ -6,7 +6,7 @@ import { Notification } from "@/components/ui/Notification";
 import { useMemo } from "react";
 
 export const InventoryPage = () => {
-  const { save, update, notify } = useGame();
+  const { save, update, notify, message } = useGame();
 
   // UseMemo to safely access inventory in OwnedItem[] format
   // Fallback to empty array if save.inventory is not yet initialized
@@ -176,7 +176,7 @@ export const InventoryPage = () => {
         </div>
       </div>
 
-      <Notification message={notify} />
+      <Notification message={message} />
     </section>
   );
 };

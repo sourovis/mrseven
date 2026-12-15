@@ -7,7 +7,7 @@ import { useMemo } from "react";
 import { getRarityCssClass } from "@/lib/game/rarity";
 
 export function EquipmentPage() {
-  const { save, update, notify } = useGame();
+  const { save, update, notify, message } = useGame();
 
   // UseMemo to safely access equipped items in EquippedItem[] format
   const equipped = useMemo(() => {
@@ -196,7 +196,7 @@ export function EquipmentPage() {
         </div>
       </div>
 
-      <Notification message={notify} />
+      <Notification message={message} />
     </section>
   );
 }
